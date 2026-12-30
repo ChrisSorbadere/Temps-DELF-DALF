@@ -18,7 +18,7 @@
   :root{
     --bg:#0b0e13; --panel:#141922; --panel-2:#1b212c; --line:#283040;
     --txt:#eef2f6; --muted:#8792a2;
-    --a2:#2dd4a7; --b1:#3da9fc; --b2:#f5a524; --c1:#e85d75;
+    --a2:#2dd4a7; --b1:#3da9fc; --b2:#f5a524; --c1:#e85d75; --c2:#a78bfa;
     --warn:#ffb020; --stop:#ff4d5e; --accent:var(--b1);
   }
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -90,8 +90,8 @@
   .h-btn.vib.off{background:#1a0d12;border-color:#5a2a35}
   .h-btn.set{background:#0b1a26;border-color:#1f6b8a}
 
-  .wheel-wrap{position:relative;width:100%;max-width:440px;margin:18px auto 6px;aspect-ratio:1/.94}
-  .wheel{position:absolute;left:14%;top:50%;transform:translateY(-50%);width:72%;height:auto;overflow:visible}
+  .wheel-wrap{position:relative;width:100%;max-width:440px;margin:18px auto 6px;aspect-ratio:1/1.02}
+  .wheel{position:absolute;left:14%;top:44%;transform:translateY(-50%);width:72%;height:auto;overflow:visible}
   .wheel .seg{cursor:pointer;transition:filter .2s}
   .wheel .seg path{fill:color-mix(in srgb,var(--c) 18%,#0a0d14);stroke:var(--c);stroke-width:2.2}
   .wheel .seg text{font-family:var(--g-title);font-size:30px;fill:var(--c);text-anchor:middle;dominant-baseline:central;pointer-events:none}
@@ -119,6 +119,8 @@
   .tag span b{font-family:var(--g-title);font-weight:400;font-size:.95rem;letter-spacing:.06em}
   .tag.sel span{background:color-mix(in srgb,var(--c) 22%,#070a10);color:#fff}
   .tag.t0{left:0;top:0}.tag.t1{right:0;top:0}.tag.t2{left:0;bottom:0}.tag.t3{right:0;bottom:0}
+  .tag.t2,.tag.t3,.tag.t4{width:32.5%}.tag.t4{left:33.75%;bottom:0}
+  .tag.t2 span,.tag.t3 span,.tag.t4 span{padding:4px 8%;letter-spacing:.08em}
 
   .panel{margin-top:16px;border:2px solid var(--c);border-radius:20px;background:rgba(7,10,16,.92);padding:22px 18px 20px;text-align:center;
     box-shadow:0 0 24px -6px var(--c),inset 0 0 30px -18px var(--c);transition:border-color .25s,box-shadow .25s}
@@ -276,9 +278,10 @@ const LV = {
   A2:{ color:'--a2', prep:10*60, cap:8*60,  parts:[['Entretien',90],['Monologue',120],['Interaction',180]] },
   B1:{ color:'--b1', prep:10*60, cap:15*60, parts:[['Entretien',120],['Interaction',180],['Expression',300]] },
   B2:{ color:'--b2', prep:30*60, cap:20*60, parts:[['Exposé',300],['Défense du point de vue',600]] },
-  C1:{ color:'--c1', prep:60*60, cap:35*60, parts:[['Monologue',900],['Questions',900]] }
+  C1:{ color:'--c1', prep:60*60, cap:35*60, parts:[['Monologue',900],['Questions',900]] },
+  C2:{ color:'--c2', prep:60*60, cap:35*60, parts:[['Compte rendu',600],['Développement personnel',600],['Débat',600]] }
 };
-const ORDER=['A2','B1','B2','C1'];
+const ORDER=['A2','B1','B2','C1','C2'];
 
 /* ================= Outils ================= */
 const $=id=>document.getElementById(id);
@@ -581,9 +584,9 @@ function paint(){
 function flashCard(k,which){ if(cur!==k) return; const el=$(which==='prep'?'prepCard':'passCard'); if(!el) return; el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
 
 /* ================= Accueil ================= */
-const TIER={A2:'Élémentaire',B1:'Seuil',B2:'Avancé',C1:'Autonome'};
-const WPOS=['A2','B1','B2','C1'];            // haut-gauche, haut-droite, bas-gauche, bas-droite
-const WANG={A2:225,B1:315,B2:135,C1:45};    // centre angulaire de chaque secteur
+const TIER={A2:'Élémentaire',B1:'Seuil',B2:'Avancé',C1:'Autonome',C2:'Maîtrise'};
+const WPOS=['A2','B1','B2','C1','C2'];       // haut-gauche, haut-droite, bas-gauche, bas-droite, bas-centre
+const WANG={A2:234,B1:306,C1:18,C2:90,B2:162}; // centre angulaire de chaque secteur (5 × 72°)
 let selLv='A2';
 try{ const v=localStorage.getItem('mlt-lv'); if(LV[v]) selLv=v; }catch(e){}
 function pol(r,a){ const t=a*Math.PI/180; return [200+r*Math.cos(t),200+r*Math.sin(t)]; }
@@ -597,10 +600,10 @@ function buildHome(){
     '<circle class="deco spin2" cx="200" cy="200" r="176" stroke-dasharray="40 14 4 14"/>'+
     '<circle class="deco" cx="200" cy="200" r="100"/>';
   ORDER.forEach(k=>{
-    const c=WANG[k], L=LV[k], [tx,ty]=pol(132,c), [lx,ly]=pol(118,c-25), [ex,ey]=pol(196,c);
+    const c=WANG[k], L=LV[k], [tx,ty]=pol(132,c), [lx,ly]=pol(118,c-22), [ex,ey]=pol(196,c);
     svg+='<line class="conn" x1="'+pol(172,c)[0]+'" y1="'+pol(172,c)[1]+'" x2="'+ex+'" y2="'+ey+'"/>'+
       '<g class="seg" id="seg'+k+'" style="--c:var('+L.color+')" onclick="selectLv(\''+k+'\')" role="button" aria-label="Niveau '+k+'">'+
-      '<path d="'+arcPath(84,172,c-41,c+41)+'"/>'+
+      '<path d="'+arcPath(84,172,c-34,c+34)+'"/>'+
       '<text x="'+tx+'" y="'+(ty-6)+'">'+k+'</text>'+
       '<text class="sub" x="'+tx+'" y="'+(ty+20)+'">'+TIER[k].toUpperCase()+'</text>'+
       '<circle class="live" cx="'+lx+'" cy="'+ly+'" r="4.5"/></g>';
