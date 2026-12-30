@@ -232,7 +232,24 @@
 
   @media (orientation:landscape) and (min-width:760px){
     .app.wide{max-width:1100px}
-    .lv-grid{display:grid;grid-template-columns:1fr 1.7fr;align-items:start}
+    .lv-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);align-items:start}
+    .prep-row{flex-wrap:wrap}
+    .prep .ctrls-inline{flex:none}
+    .prep .digits{font-size:clamp(2.4rem,6vw,3.4rem)}
+  }
+  /* Téléphone en paysage : tout visible sans défiler */
+  @media (orientation:landscape) and (max-height:500px){
+    .top{margin-bottom:8px}
+    .card{padding:12px 14px}
+    .pass .part-name{font-size:1.1rem;margin-top:4px}
+    .pass .digits{font-size:clamp(3rem,15vh,4.4rem);margin:2px 0}
+    .seg{margin:8px 0 2px;height:14px}
+    .next{display:none}
+    .ctrls{margin-top:8px}
+    .btn.big{min-height:50px;font-size:1rem}
+    .ctrls3{margin-top:8px}
+    .ctrls3 .btn{min-height:46px}
+    .lv-grid{gap:10px}
   }
 </style>
 </head>
@@ -255,7 +272,7 @@
     <div class="wheel-wrap" id="wheelWrap"></div>
 
     <div class="panel" id="panel"></div>
-    <div class="h-credit">Christophe Soulas — 2026</div>
+    <div class="h-credit">Christophe Soulas — 2026 · <span id="appVer"></span></div>
   </section>
 
   <!-- ÉCRAN D'UN NIVEAU (généré) -->
@@ -282,6 +299,7 @@ const LV = {
   C2:{ color:'--c2', prep:60*60, cap:35*60, parts:[['Compte rendu',600],['Développement personnel',600],['Débat',600]] }
 };
 const ORDER=['A2','B1','B2','C1','C2'];
+const APP_VERSION='1.1.0';
 
 /* ================= Outils ================= */
 const $=id=>document.getElementById(id);
@@ -398,7 +416,8 @@ setInterval(tick,250);
 /* ================= Actions préparation ================= */
 function prepToggle(k){
   const p=S[k].prep;
-  if(p.st==='idle'||p.st==='pause'){ p.t0=now(); p.st='run'; askNotif(); }
+  if(p.st==='done'){ S[k].prep=newPrep(k); S[k].prep.t0=now(); S[k].prep.st='run'; askNotif(); }
+  else if(p.st==='idle'||p.st==='pause'){ p.t0=now(); p.st='run'; askNotif(); }
   else if(p.st==='run'){ p.base=prepLeft(p); p.st='pause'; }
   syncWake(); paint();
 }
@@ -515,8 +534,7 @@ function paint(){
   pc.classList.toggle('warn', p.st!=='done' && p.st!=='idle' && left<=60);
   pc.classList.toggle('done', p.st==='done');
   $('prepBar').firstChild.style.width=((L.prep-left)/L.prep*100)+'%';
-  $('prepBtn').textContent= p.st==='run'?'Pause': p.st==='pause'?'Reprendre': p.st==='done'?'Terminée':'Démarrer';
-  $('prepBtn').disabled= p.st==='done';
+  $('prepBtn').textContent= p.st==='run'?'Pause': p.st==='pause'?'Reprendre': p.st==='done'?'Nouvelle prépa':'Démarrer';
   $('prepBtn').className='btn'+(p.st==='run'?' ghost':'');
   $('prepState').textContent= p.st==='run'?'● en cours': p.st==='pause'?'en pause': p.st==='done'?'terminée':'';
 
@@ -650,6 +668,7 @@ function paintHomeLive(){
 function enterApp(){ show('home'); }
 buildHome();
 document.body.dataset.screen='home';
+$('appVer').textContent='v'+APP_VERSION;
 
 if('serviceWorker' in navigator){ window.addEventListener('load',()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); }); }
 </script>
