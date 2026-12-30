@@ -78,11 +78,11 @@
   body[data-screen="home"]{background:#060810}
   #home{position:relative;z-index:1;font-family:var(--g-body)}
 
-  .h-bar{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:6px 2px 16px;border-bottom:1px solid rgba(255,90,120,.18)}
+  .h-bar{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;padding:6px 2px 16px;border-bottom:1px solid rgba(255,90,120,.18)}
   .h-ico{width:58px;height:58px;border-radius:12px;display:grid;place-items:center;background:#2a0710;border:1.5px solid #d8324f;box-shadow:0 0 16px rgba(216,50,79,.45),inset 0 0 12px rgba(216,50,79,.25)}
   .h-ico svg{width:32px;height:32px}
-  .h-title{font-family:var(--g-title);font-size:clamp(1.25rem,6.2vw,1.7rem);line-height:1.25;color:var(--hdr);letter-spacing:.04em;text-transform:uppercase;text-shadow:0 0 14px rgba(255,90,120,.45)}
-  .h-badge{font-family:var(--g-body);font-weight:700;font-size:.95rem;letter-spacing:.08em;color:#ff8fa3;background:#3a0a16;border:1px solid #a4243c;border-radius:6px;padding:5px 10px;white-space:nowrap}
+  .h-title{font-family:var(--g-title);font-size:clamp(1.1rem,5.6vw,1.6rem);line-height:1.2;overflow-wrap:anywhere;color:var(--hdr);letter-spacing:.04em;text-transform:uppercase;text-shadow:0 0 14px rgba(255,90,120,.45)}
+  .h-badge{display:inline-block;margin-top:8px;font-family:var(--g-body);font-weight:700;font-size:.9rem;letter-spacing:.08em;color:#ff8fa3;background:#3a0a16;border:1px solid #a4243c;border-radius:6px;padding:5px 10px;white-space:nowrap}
   .h-actions{display:flex;gap:12px;margin:14px 0 4px}
   .h-btn{width:58px;height:42px;border-radius:12px;display:grid;place-items:center;cursor:pointer;background:#0d1622;border:1.5px solid #2c3a4c}
   .h-btn svg{width:24px;height:24px}
@@ -95,7 +95,7 @@
   .wheel .seg{cursor:pointer;transition:filter .2s}
   .wheel .seg path{fill:color-mix(in srgb,var(--c) 18%,#0a0d14);stroke:var(--c);stroke-width:2.2}
   .wheel .seg text{font-family:var(--g-title);font-size:30px;fill:var(--c);text-anchor:middle;dominant-baseline:central;pointer-events:none}
-  .wheel .seg .sub{font-family:var(--g-font);font-size:8.5px;letter-spacing:2px;fill:color-mix(in srgb,var(--c) 75%,#fff);opacity:.85}
+  .wheel .seg .sub{font-family:var(--g-body);font-weight:700;font-size:10px;letter-spacing:1.2px;fill:color-mix(in srgb,var(--c) 75%,#fff);opacity:.85}
   .wheel .seg.sel path{fill:color-mix(in srgb,var(--c) 42%,#0a0d14);filter:drop-shadow(0 0 10px var(--c))}
   .wheel .seg.sel text{fill:#fff;filter:drop-shadow(0 0 6px var(--c))}
   .wheel .seg:active{filter:brightness(1.3)}
@@ -115,12 +115,12 @@
     clip-path:polygon(9% 0,91% 0,100% 50%,91% 100%,9% 100%,0 50%);filter:drop-shadow(0 0 6px color-mix(in srgb,var(--c) 70%,transparent))}
   .tag span{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-height:42px;background:#070a10;
     clip-path:polygon(9% 0,91% 0,100% 50%,91% 100%,9% 100%,0 50%);padding:4px 12%;
-    font-family:var(--g-font);font-weight:700;font-size:.6rem;letter-spacing:.14em;color:var(--c);text-transform:uppercase;line-height:1.3}
+    font-family:var(--g-body);font-weight:700;font-size:.74rem;letter-spacing:.06em;color:var(--c);text-transform:uppercase;line-height:1.25;white-space:nowrap}
   .tag span b{font-family:var(--g-title);font-weight:400;font-size:.95rem;letter-spacing:.06em}
   .tag.sel span{background:color-mix(in srgb,var(--c) 22%,#070a10);color:#fff}
   .tag.t0{left:0;top:0}.tag.t1{right:0;top:0}.tag.t2{left:0;bottom:0}.tag.t3{right:0;bottom:0}
   .tag.t2,.tag.t3,.tag.t4{width:32.5%}.tag.t4{left:33.75%;bottom:0}
-  .tag.t2 span,.tag.t3 span,.tag.t4 span{padding:4px 8%;letter-spacing:.08em}
+  .tag.t2 span,.tag.t3 span,.tag.t4 span{padding:4px 8%;letter-spacing:.03em}
 
   .panel{margin-top:16px;border:2px solid var(--c);border-radius:20px;background:rgba(7,10,16,.92);padding:22px 18px 20px;text-align:center;
     box-shadow:0 0 24px -6px var(--c),inset 0 0 30px -18px var(--c);transition:border-color .25s,box-shadow .25s}
@@ -261,8 +261,7 @@
   <section id="home" class="screen active">
     <header class="h-bar">
       <div class="h-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#ff4d6d" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.5M12 13.5l3 2M10 3h4M19 6.5l-1.3 1.3"/></svg></div>
-      <div class="h-title">Mesure<br>le temps</div>
-      <div class="h-badge">DELF / DALF</div>
+      <div class="h-txt"><div class="h-title">Mesure<br>le temps</div><div class="h-badge">DELF / DALF</div></div>
     </header>
     <div class="h-actions">
       <button class="h-btn vib" id="vibBtn" onclick="toggleVib()" aria-label="Vibrations"></button>
@@ -299,7 +298,7 @@ const LV = {
   C2:{ color:'--c2', prep:60*60, cap:35*60, parts:[['Compte rendu',600],['Développement personnel',600],['Débat',600]] }
 };
 const ORDER=['A2','B1','B2','C1','C2'];
-const APP_VERSION='1.1.0';
+const APP_VERSION='1.1.1';
 
 /* ================= Outils ================= */
 const $=id=>document.getElementById(id);
